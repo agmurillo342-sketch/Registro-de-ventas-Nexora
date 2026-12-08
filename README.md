@@ -1,62 +1,42 @@
-# NEXORA · Control de ventas
+# NEXORA · Control de ventas (local)
 
-Panel privado para registrar las ventas de NEXORA, calcular costos y ganancias y consultar el rendimiento total y por categoría.
+Panel personal para registrar ventas y consultar las finanzas de NEXORA. No utiliza Supabase, cuentas externas, API keys ni servicios de base de datos.
+
+## Empezar
+
+1. Abre el repositorio y descarga el proyecto (Code > Download ZIP), o clónalo.
+2. Abre `index.html` en un navegador moderno. Si tu navegador bloquea módulos locales, usa VS Code con Live Server; no requiere configuración de servicios.
+3. La primera vez, crea una contraseña local de al menos 6 caracteres.
+4. Registra tus ventas y gastos. Se guardan automáticamente en el almacenamiento local del navegador.
 
 ## Funciones
 
-- Dashboard financiero: ingresos, inversión en producto, gastos adicionales, utilidad neta y número de operaciones.
-- Tres categorías independientes: micas de cristal templado, fundas personalizadas y fundas de uso rudo.
-- Registro y edición de ventas con fecha, producto/modelo, cantidad, costo unitario, precio unitario, gastos asociados y notas.
-- Cálculo automático de inversión, ingresos y ganancia por operación.
+- Dashboard con ingresos, costo de productos vendidos, utilidad neta, cantidad de operaciones y desglose por categoría.
+- Tres categorías: micas de cristal templado, fundas personalizadas y fundas de uso rudo.
+- Registro, edición y eliminación de ventas.
+- Precio de compra y venta por unidad, cantidad, fecha, gasto adicional asociado y notas.
 - Registro separado de gastos operativos (envíos, empaques, traslados, etc.).
-- Historial por categoría y últimas ventas.
-- Interfaz adaptable a móvil y escritorio.
-- Autenticación por correo y contraseña y autorización exclusiva del usuario propietario mediante Supabase RLS.
+- Historial y búsqueda por categoría.
+- Exportación de respaldo JSON.
+- Diseño adaptable a escritorio y móvil.
 
-## Fórmulas
+## Cálculos
 
 - Ingresos = cantidad × precio de venta unitario.
-- Inversión en producto = cantidad × costo de compra unitario.
-- Ganancia de operación = ingresos − inversión en producto − gasto adicional asociado.
-- Ganancia neta acumulada = ingresos − inversión en producto − gastos adicionales de ventas − otros gastos.
+- Inversión en producto vendido = cantidad × costo de compra unitario.
+- Ganancia de venta = ingresos − inversión del producto − gasto adicional asociado.
+- Ganancia neta total = suma de ganancias de venta − otros gastos.
 
-Los costos de compra se contabilizan como inversión cuando registras la venta. Este panel no es un inventario de existencias: registra las unidades vendidas y su costo asociado.
+El costo de compra se contabiliza cuando registras la venta. Esta versión no lleva inventario de existencias.
 
-## Configuración requerida
+## Dónde se guardan los datos
 
-### 1. Supabase
+Los registros se almacenan en `localStorage` del navegador y dispositivo donde abras la aplicación. No se envían a un servidor.
 
-1. Crea un proyecto en [Supabase](https://supabase.com/).
-2. En Authentication > Providers, deja habilitado Email.
-3. Desactiva el registro público (Signups) en Authentication > Settings. Crea manualmente un solo usuario propietario desde Authentication > Users > Add user.
-4. Copia el UUID de ese usuario.
-5. Abre SQL Editor, pega el contenido de `schema.sql`, reemplaza `UUID_DEL_PROPIETARIO` por el UUID real y ejecuta el script.
-6. En Project Settings > API copia Project URL y la clave publishable (o anon heredada).
+**Importante:** los datos no se sincronizan entre dispositivos ni navegadores. Si borras los datos del sitio, cambias de navegador o dispositivo, o limpias el almacenamiento del navegador, puedes perderlos. Usa regularmente el botón **Exportar respaldo** y conserva el archivo JSON en un lugar seguro. La contraseña local es un bloqueo de acceso básico, no cifrado fuerte: no publiques información sensible esperando que esta versión funcione como un sistema bancario seguro.
 
-### 2. Configuración local
+## Publicar en Vercel manualmente
 
-Edita `config.js` y sustituye:
-- `https://TU-PROYECTO.supabase.co` por tu Project URL.
-- `TU_CLAVE_PUBLISHABLE_O_ANON` por tu clave publishable/anon.
+Puedes importar el repositorio en Vercel cuando quieras. No requiere variables de entorno ni base de datos. Usa Framework Preset **Other**, deja vacíos Build Command e Install Command y establece Output Directory en `.`.
 
-No pongas nunca la clave `service_role` en el navegador ni en GitHub.
-
-Abre el proyecto con un servidor estático local (por ejemplo, Live Server en VS Code). No abras `index.html` directamente con `file://`, porque los módulos ES y la autenticación requieren un servidor HTTP.
-
-### 3. Vercel
-
-Importa este repositorio en Vercel como proyecto estático:
-- Framework Preset: Other
-- Build Command: vacío
-- Output Directory: `.`
-- Install Command: vacío
-
-Antes de publicar, configura Supabase y carga `config.js` con los valores del proyecto. Después de desplegar, añade el dominio de Vercel en Authentication > URL Configuration > Site URL y Redirect URLs.
-
-## Privacidad
-
-El acceso está protegido por Supabase Auth. Además, las tablas `sales` y `expenses` usan Row Level Security y solo permiten operaciones al UUID registrado en `owner_access`. Desactivar el registro público evita que terceros creen cuentas. No compartas tu contraseña ni el acceso al proyecto de Supabase.
-
-## Stack
-
-HTML, CSS, JavaScript (ES modules), Supabase Auth y PostgreSQL con RLS.
+Al publicarla, la aplicación sigue guardando los datos en el navegador de cada dispositivo. El dominio no crea una cuenta privada ni sincroniza registros. La protección de contraseña es local a cada navegador.
