@@ -10,14 +10,13 @@
 <body>
   <div id="auth-screen" class="auth-screen">
     <div class="auth-glow"></div><div class="auth-card">
-      <div class="brand-mark">N<span>X</span></div><p class="eyebrow">NEXORA / CONTROL PRIVADO</p>
-      <h1>Tu negocio.<br><span>Tus números.</span></h1><p class="muted">Accede a tu centro personal de ventas y finanzas.</p>
+      <div class="brand-mark">N<span>X</span></div><p class="eyebrow">NEXORA / CONTROL LOCAL</p>
+      <h1>Tu negocio.<br><span>Tus números.</span></h1><p class="muted" id="auth-description">Crea una contraseña para proteger el acceso a este panel en este dispositivo.</p>
       <form id="login-form" class="auth-form">
-        <label>Correo electrónico<input id="login-email" type="email" autocomplete="username" placeholder="tu@correo.com" required></label>
-        <label>Contraseña<input id="login-password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required minlength="6"></label>
-        <button class="btn btn-primary btn-full" type="submit">Entrar al panel <span>↗</span></button>
+        <label>Contraseña local<input id="login-password" type="password" autocomplete="current-password" placeholder="Crea una contraseña" required minlength="6"></label>
+        <button class="btn btn-primary btn-full" type="submit" id="login-submit">Crear acceso <span>↗</span></button>
         <p id="auth-error" class="form-error"></p>
-      </form><p class="auth-foot">ACCESO RESTRINGIDO · SOLO PROPIETARIO</p>
+      </form><p class="auth-foot">DATOS GUARDADOS EN ESTE DISPOSITIVO · SIN SERVIDORES</p>
     </div>
   </div>
   <div id="app" class="app-shell hidden">
@@ -34,7 +33,7 @@
       <div class="sidebar-bottom"><div class="secure-chip"><span></span> Sesión privada y cifrada</div><button id="logout-btn" class="logout-btn">↪ Cerrar sesión</button></div>
     </aside>
     <main class="main-area">
-      <header class="topbar"><button id="menu-toggle" class="menu-toggle">☰</button><div><p class="eyebrow" id="top-eyebrow">CENTRO DE OPERACIONES</p><h2 id="page-title">Resumen general</h2></div><div class="top-actions"><span class="live-dot"></span><span class="top-date" id="today-label"></span><button class="avatar" title="Cuenta privada">N</button></div></header>
+      <header class="topbar"><button id="menu-toggle" class="menu-toggle">☰</button><div><p class="eyebrow" id="top-eyebrow">CENTRO DE OPERACIONES</p><h2 id="page-title">Resumen general</h2></div><div class="top-actions"><span class="live-dot"></span><span class="top-date" id="today-label"></span><button class="text-btn" id="export-data">Exportar respaldo</button><button class="avatar" title="Cuenta privada">N</button></div></header>
       <div class="content">
         <section id="view-overview" class="view active">
           <div class="welcome-row"><div><p class="eyebrow">VISIÓN FINANCIERA</p><h1>Panel de control<span class="accent">.</span></h1><p class="muted">Esto es lo que está pasando con tu negocio.</p></div><button class="btn btn-primary" id="quick-add">＋ Registrar venta</button></div>
@@ -72,5 +71,5 @@
   <div id="sale-modal" class="modal hidden"><div class="modal-backdrop" data-close="sale"></div><div class="modal-card"><div class="modal-head"><div><p class="eyebrow">NUEVA OPERACIÓN</p><h3 id="sale-modal-title">Registrar venta</h3></div><button class="close-btn" data-close="sale">×</button></div><form id="sale-form"><input type="hidden" id="sale-id"><label>Categoría<select id="sale-category" required><option value="micas">Micas de cristal templado</option><option value="personalizadas">Fundas personalizadas</option><option value="rudo">Fundas de uso rudo</option></select></label><label>Producto / modelo<input id="sale-product" required maxlength="100" placeholder="Ej. Mica iPhone 13"></label><div class="form-row"><label>Fecha<input id="sale-date" type="date" required></label><label>Cantidad<input id="sale-quantity" type="number" min="1" step="1" value="1" required></label></div><div class="form-row"><label>Compra por unidad (MXN)<input id="sale-cost" type="number" min="0" step="0.01" placeholder="0.00" required></label><label>Venta por unidad (MXN)<input id="sale-price" type="number" min="0" step="0.01" placeholder="0.00" required></label></div><label>Gasto adicional de esta venta (MXN)<input id="sale-extra" type="number" min="0" step="0.01" value="0"></label><label>Notas <span class="optional">OPCIONAL</span><textarea id="sale-notes" rows="2" maxlength="500" placeholder="Detalles, cliente o referencia..."></textarea></label><div class="profit-preview"><span>Ganancia estimada</span><strong id="sale-profit-preview">$0.00</strong></div><button class="btn btn-primary btn-full" type="submit">Guardar venta</button><p id="sale-error" class="form-error"></p></form></div></div>
   <div id="expense-modal" class="modal hidden"><div class="modal-backdrop" data-close="expense"></div><div class="modal-card narrow"><div class="modal-head"><div><p class="eyebrow">MOVIMIENTO FINANCIERO</p><h3>Registrar gasto</h3></div><button class="close-btn" data-close="expense">×</button></div><form id="expense-form"><label>Concepto<input id="expense-title" maxlength="100" required placeholder="Ej. Envío de mercancía"></label><label>Fecha<input id="expense-date" type="date" required></label><label>Importe (MXN)<input id="expense-amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Nota <span class="optional">OPCIONAL</span><textarea id="expense-notes" rows="2" maxlength="500" placeholder="Detalles del gasto..."></textarea></label><button class="btn btn-primary btn-full" type="submit">Guardar gasto</button><p id="expense-error" class="form-error"></p></form></div></div>
   <div id="toast" class="toast"></div>
-  <script src="config.js"></script><script type="module" src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body></html>
